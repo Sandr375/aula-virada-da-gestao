@@ -1,0 +1,642 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#060504">
+<title>A Virada da Gestão · Aula ao vivo com Sandro Savegnago</title>
+<meta name="description" content="Aula ao vivo com Sandro Savegnago: a gestão que faz a pequena empresa crescer com lucro e sem depender do dono.">
+<meta property="og:title" content="A Virada da Gestão · Aula ao vivo com Sandro Savegnago">
+<meta property="og:image" content="sandro.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#060504; --panel:#110e09; --line:rgba(212,175,55,.22);
+    --gold:#d4af37; --gold2:#f5dc8a; --gold3:#9c7416; --text:#f5f0e6; --muted:#a9a090;
+    --grad:linear-gradient(180deg,#fbe7a1 0%,#d9b13f 50%,#9c7416 100%);
+    --glow:212,175,55; --mx:0; --my:0;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;background:#060504;color-scheme:dark}
+  body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.5;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+  .display{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.005em;line-height:.92}
+  .gold{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .g{color:var(--gold)}
+  b{font-weight:700;color:var(--text)}
+  .wrap{width:min(1200px,100% - 48px);margin-inline:auto}
+  #progress{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:left;transform:scaleX(0);background:var(--grad);z-index:60}
+
+  /* ---------- Botão ---------- */
+  .btn{--tx:0px;--ty:0px;display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:20px 34px;
+    background:var(--grad);color:#170f02;font-weight:800;font-size:15px;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;
+    border-radius:999px;position:relative;overflow:hidden;transform:translate(var(--tx),var(--ty));
+    transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .3s;box-shadow:0 14px 50px -12px rgba(212,175,55,.7),0 0 0 1px rgba(255,236,170,.5) inset}
+  .btn svg{width:18px;height:18px;transition:transform .3s}
+  .btn:hover svg{transform:translateX(5px)}
+  .btn:hover{box-shadow:0 20px 70px -10px rgba(212,175,55,.95),0 0 0 1px rgba(255,236,170,.7) inset}
+  .btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.6) 50%,transparent 65%);transform:translateX(-130%);animation:shine 3.5s infinite}
+  @keyframes shine{0%,55%{transform:translateX(-130%)}100%{transform:translateX(130%)}}
+  .pulse{position:relative}
+  .pulse::before{content:"";position:absolute;inset:-6px;border-radius:999px;border:1px solid rgba(212,175,55,.6);animation:ring 2.4s infinite}
+  @keyframes ring{0%{opacity:.9;transform:scale(.96)}100%{opacity:0;transform:scale(1.18)}}
+  .meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:16px;font-size:13px;color:var(--muted)}
+  .meta span{display:inline-flex;align-items:center;gap:7px}
+  .meta i{width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold)}
+
+  /* ---------- NAV ---------- */
+  nav{position:absolute;top:0;left:0;right:0;z-index:20;padding:26px 0}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px}
+  .logo{font-family:Anton,sans-serif;letter-spacing:.14em;font-size:15px;text-transform:uppercase}
+  .logo span{color:var(--gold)}
+  .pill{display:flex;gap:4px;padding:5px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);backdrop-filter:blur(10px)}
+  .pill a{color:var(--text);text-decoration:none;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:8px 14px;border-radius:999px;transition:.25s}
+  .pill a:first-child,.pill a:hover{background:var(--text);color:#111}
+  .nav-cta{font-size:12px;padding:12px 20px;letter-spacing:.1em}
+
+  /* ---------- HERO ---------- */
+  .hero{position:relative;height:100svh;min-height:720px;max-height:1000px;overflow:hidden;isolation:isolate}
+  .ambient{position:absolute;inset:-20%;z-index:-3;transition:background 1.2s ease;
+    background:radial-gradient(45% 55% at 52% 42%,rgba(var(--glow),.42),transparent 70%),radial-gradient(30% 40% at 85% 85%,rgba(var(--glow),.16),transparent 70%)}
+  #embers{position:absolute;inset:0;z-index:-1;pointer-events:none}
+  .bigword{position:absolute;left:50%;top:44%;z-index:-2;transform:translate(calc(-50% + var(--mx)*-18px),calc(-50% + var(--my)*-12px));
+    font-family:Anton,sans-serif;font-size:min(27vw,380px);line-height:1;white-space:nowrap;text-transform:uppercase;
+    color:transparent;-webkit-text-stroke:1.5px rgba(var(--glow),.55);opacity:.9;pointer-events:none;user-select:none}
+  .bigword span{display:inline-block;transition:transform .9s cubic-bezier(.7,0,.2,1),opacity .6s}
+  .bigword.out span{transform:translateY(-40%) scale(.92);opacity:0}
+  .bigword.in span{transform:translateY(40%) scale(.92);opacity:0;transition:none}
+  .person{position:absolute;left:50%;bottom:0;height:96%;aspect-ratio:1333/2000;z-index:1;
+    transform:translate(calc(-50% + var(--mx)*12px),calc(var(--my)*6px));animation:rise 1.6s cubic-bezier(.2,.8,.2,1) both .2s}
+  /* Sandro recortado (sem fundo) */
+  .person .ph,.person .sheen{position:absolute;inset:0;background:url("sandro-recorte.png") center 0/cover no-repeat}
+  .person .ph{filter:contrast(1.08) saturate(.95) drop-shadow(0 0 28px rgba(var(--glow),.35));transition:filter 1.2s;
+    -webkit-mask-image:linear-gradient(0deg,transparent 0,#000 24%);mask-image:linear-gradient(0deg,transparent 0,#000 24%);
+    animation:breathe 6s ease-in-out infinite;transform-origin:50% 80%}
+  @keyframes breathe{50%{transform:scale(1.012)}}
+  /* brilho que passa por cima dele */
+  .person .sheen{background:linear-gradient(105deg,transparent 42%,rgba(255,236,180,.55) 50%,transparent 58%) 0 0/300% 100% no-repeat;mix-blend-mode:overlay;
+    -webkit-mask:url("sandro-recorte.png") center 0/cover no-repeat;mask:url("sandro-recorte.png") center 0/cover no-repeat;animation:sweep 6s ease-in-out infinite 1.5s}
+  @keyframes sweep{0%{background-position:100% 0}45%,100%{background-position:0 0}}
+  /* anéis dourados girando atrás */
+  .halo{position:absolute;left:50%;top:6%;width:86%;aspect-ratio:1;translate:-50% 0;border-radius:50%;z-index:-1;pointer-events:none}
+  .halo.h1{background:conic-gradient(from 0deg,transparent 0 10%,rgba(var(--glow),.9) 18%,transparent 30% 55%,rgba(var(--glow),.6) 65%,transparent 75%);
+    -webkit-mask:radial-gradient(circle,transparent 66%,#000 66.5% 67.5%,transparent 68%);mask:radial-gradient(circle,transparent 66%,#000 66.5% 67.5%,transparent 68%);animation:spin 14s linear infinite}
+  .halo.h2{width:66%;top:13%;border:1px dashed rgba(var(--glow),.35);animation:spin 40s linear infinite reverse}
+  .halo.h3{width:60%;top:16%;background:radial-gradient(circle,rgba(var(--glow),.35),transparent 65%);filter:blur(20px);animation:glowp 5s ease-in-out infinite}
+  @keyframes spin{to{rotate:360deg}}
+  @keyframes glowp{50%{opacity:.55;transform:scale(1.08)}}
+  /* título com brilho correndo */
+  .hero h1 .gold{background:linear-gradient(100deg,#9c7416 0%,#e9c45a 25%,#fff3c4 50%,#e9c45a 75%,#9c7416 100%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text}
+  .hero h1 .line>span.gold{animation:up 1.1s cubic-bezier(.2,.8,.2,1) both .12s,shimmer 5s linear infinite 1.3s}
+  @keyframes shimmer{to{background-position:-250% 0}}
+  @keyframes rise{from{opacity:0;transform:translate(-50%,60px) scale(.97)}}
+  .hero-grid{position:relative;z-index:3;height:100%;display:grid;grid-template-columns:1fr 1fr;align-items:center}
+  .hero-left{max-width:430px;margin-top:-6vh}
+  .tag{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold2);
+    padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:rgba(212,175,55,.08);backdrop-filter:blur(6px);margin-bottom:22px}
+  .tag i{width:7px;height:7px;border-radius:50%;background:#e64a2e;box-shadow:0 0 0 0 rgba(230,74,46,.7);animation:live 1.6s infinite}
+  @keyframes live{70%{box-shadow:0 0 0 9px rgba(230,74,46,0)}100%{box-shadow:0 0 0 0 rgba(230,74,46,0)}}
+  .hero h1{font-size:clamp(58px,7.4vw,108px);margin-bottom:22px}
+  .hero h1 .line{display:block;overflow:hidden;padding:.32em 0 .04em;margin-top:-.32em}
+  .hero h1 .line>span{display:block;padding-top:.32em;margin-top:-.32em;animation:up 1.1s cubic-bezier(.2,.8,.2,1) both}
+  .hero h1 .line:nth-child(2)>span{animation-delay:.12s}
+  @keyframes up{from{transform:translateY(105%)}}
+  .lead{font-size:17px;color:#ddd4c2;margin-bottom:28px;max-width:400px}
+  .lead strong{color:var(--gold2);font-weight:700}
+  .fade{animation:fadeUp 1s cubic-bezier(.2,.8,.2,1) both}
+  .d1{animation-delay:.35s}.d2{animation-delay:.5s}.d3{animation-delay:.65s}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(24px)}}
+
+  .hero-right{justify-self:end;text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+  .stat-rot{position:relative;height:118px;width:280px;overflow:hidden}
+  .stat-rot .s{position:absolute;inset:0;display:flex;flex-direction:column;align-items:flex-end;transition:transform .9s cubic-bezier(.7,0,.2,1),opacity .7s}
+  .stat-rot .s b{font-family:Anton,sans-serif;font-weight:400;font-size:76px;line-height:1}
+  .stat-rot .s small{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-top:4px}
+  .stat-rot .s:not(.on){transform:translateY(100%);opacity:0}
+  .stat-rot .s.off{transform:translateY(-100%);opacity:0}
+  .dots{display:flex;gap:8px;margin-top:6px}
+  .dots button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.04);color:var(--text);
+    font:600 12px Inter,sans-serif;cursor:pointer;transition:.3s}
+  .dots button.on{background:var(--text);color:#111;border-color:var(--text)}
+  .bar{width:200px;height:2px;background:rgba(255,255,255,.12);margin-top:8px;overflow:hidden;border-radius:2px}
+  .bar i{display:block;height:100%;background:var(--grad);transform-origin:left;transform:scaleX(0)}
+  .bar i.run{animation:fill 4.5s linear forwards}
+  @keyframes fill{to{transform:scaleX(1)}}
+
+  .next{position:absolute;right:max(24px,calc((100% - 1200px)/2));bottom:34px;z-index:4;display:flex;align-items:center;gap:14px;cursor:pointer;
+    padding:10px 18px 10px 10px;border-radius:16px;background:rgba(17,14,9,.7);border:1px solid var(--line);backdrop-filter:blur(10px);transition:.3s}
+  .next:hover{border-color:var(--gold)}
+  .next .ico{width:52px;height:52px;border-radius:12px;background:var(--grad);display:grid;place-items:center;color:#170f02}
+  .next .ico svg{width:24px;height:24px}
+  .next small{display:block;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+  .next b{font-size:14px}
+  .caption{position:absolute;left:50%;bottom:34px;transform:translateX(-50%);z-index:4;text-align:center;font-size:15px;color:#e9e1cf;font-weight:500}
+  .caption em{font-style:normal;color:var(--gold2);display:block;transition:opacity .5s}
+  .scroll-hint{position:absolute;left:max(24px,calc((100% - 1200px)/2));bottom:40px;z-index:4;display:flex;align-items:center;gap:10px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+  .scroll-hint span{width:1px;height:40px;background:linear-gradient(var(--gold),transparent);animation:drip 1.8s infinite}
+  @keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+  /* ---------- FAIXAS ---------- */
+  .bands{position:relative;z-index:5;padding:30px 0 10px}
+  .marquee{margin:0 -4%;transform:rotate(-2deg);background:var(--grad);color:#170f02;padding:18px 0;overflow:hidden;box-shadow:0 30px 80px -30px rgba(212,175,55,.7)}
+  .marquee.alt{transform:rotate(1.5deg);background:#0d0a06;color:var(--gold);border-block:1px solid var(--line);margin-top:-52px;position:relative;z-index:-1;box-shadow:none}
+  .track{display:flex;width:max-content;will-change:transform}
+  .track span{display:inline-flex;align-items:center;gap:22px;padding-right:22px;white-space:nowrap;font-family:Anton,sans-serif;font-size:clamp(22px,2.8vw,36px);text-transform:uppercase;letter-spacing:.02em}
+  .track span::after{content:"✦";font-size:.6em}
+
+  /* ---------- SEÇÕES ---------- */
+  section{position:relative}
+  .eyebrow{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-bottom:16px}
+  .h2{font-size:clamp(40px,5.4vw,76px)}
+  .rv{opacity:0;transform:translateY(40px);transition:opacity 1s cubic-bezier(.2,.8,.2,1),transform 1s cubic-bezier(.2,.8,.2,1)}
+  .rv.on{opacity:1;transform:none}
+  .wipe{clip-path:inset(0 100% 0 0);transition:clip-path 1.2s cubic-bezier(.7,0,.2,1)}
+  .wipe.on{clip-path:inset(0 0 0 0)}
+
+  /* Prova */
+  .proof{padding:150px 0 110px}
+  .proof .grid{display:grid;grid-template-columns:1.05fr 1fr;gap:70px;align-items:center}
+  .proof p{color:var(--muted);font-size:17px;margin-top:18px;max-width:520px}
+  .split{display:block}
+  .split .w{display:inline-block;opacity:.12;transition:opacity .4s}
+  .split .w.lit{opacity:1}
+  .panel{position:relative;border-radius:22px;padding:30px;background:linear-gradient(160deg,#18130b,#0b0906);border:1px solid var(--line);overflow:hidden;
+    transform:perspective(900px) rotateY(calc(var(--rx,0)*1deg)) rotateX(calc(var(--ry,0)*1deg));transition:transform .2s}
+  .panel::before{content:"";position:absolute;inset:0;background:radial-gradient(400px circle at var(--px,50%) var(--py,50%),rgba(212,175,55,.18),transparent 60%);pointer-events:none}
+  .panel h4{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:600}
+  .panel .big{font-family:Anton,sans-serif;font-size:56px;line-height:1;margin:8px 0 22px}
+  .bars{display:flex;align-items:flex-end;gap:10px;height:190px}
+  .bars i{flex:1;border-radius:6px 6px 0 0;background:var(--grad);transform:scaleY(0);transform-origin:bottom;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+  .panel.on .bars i{transform:scaleY(1)}
+  .chk{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+  .chk div{display:flex;gap:10px;align-items:center;font-size:14px;padding:12px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06)}
+  .chk div::before{content:"✓";flex:none;width:20px;height:20px;border-radius:50%;background:var(--gold);color:#170f02;font-weight:900;font-size:11px;display:grid;place-items:center}
+
+  /* Aula: linha do tempo */
+  .learn{padding:110px 0 120px}
+  .learn .head{text-align:center;margin-bottom:80px}
+  .timeline{position:relative;max-width:1000px;margin-inline:auto}
+  .rail{position:absolute;left:50%;top:0;bottom:0;width:2px;background:rgba(255,255,255,.08);transform:translateX(-50%)}
+  .rail i{position:absolute;inset:0;background:var(--grad);transform-origin:top;transform:scaleY(var(--fill,0));box-shadow:0 0 20px var(--gold)}
+  .item{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:90px;margin-bottom:70px;align-items:center}
+  .item:last-child{margin-bottom:0}
+  .item .node{position:absolute;left:50%;top:50%;width:18px;height:18px;border-radius:50%;background:var(--bg);border:2px solid rgba(255,255,255,.2);transform:translate(-50%,-50%);transition:.5s;z-index:2}
+  .item.on .node{border-color:var(--gold);background:var(--gold);box-shadow:0 0 0 8px rgba(212,175,55,.15),0 0 30px var(--gold)}
+  .num{font-family:Anton,sans-serif;font-size:150px;line-height:.8;color:transparent;-webkit-text-stroke:1.5px rgba(212,175,55,.45);transition:.6s}
+  .item.on .num{-webkit-text-stroke-color:var(--gold);text-shadow:0 0 40px rgba(212,175,55,.35)}
+  .item:nth-child(odd of .item) .num{text-align:right}
+  .item:nth-child(even of .item) .card{order:-1}
+  .card{padding:30px;border-radius:20px;background:linear-gradient(160deg,#17120a,#0c0a07);border:1px solid var(--line);transition:.6s;opacity:.4;transform:scale(.96)}
+  .item.on .card{opacity:1;transform:none;border-color:rgba(212,175,55,.5);box-shadow:0 30px 80px -40px rgba(212,175,55,.6)}
+  .card svg{width:46px;height:46px;color:var(--gold);margin-bottom:16px}
+  .card h3{font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;font-size:28px;line-height:1.05;margin-bottom:10px}
+  .card p{color:var(--muted);font-size:15.5px}
+  .center{text-align:center;margin-top:80px}
+
+  /* Números */
+  .numbers{padding:40px 0 120px}
+  .numbers .grid{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--line)}
+  .n{padding:46px 20px;text-align:center;border-right:1px solid var(--line);position:relative;overflow:hidden}
+  .n:last-child{border-right:0}
+  .n::before{content:"";position:absolute;inset:auto 0 0;height:0;background:linear-gradient(0deg,rgba(212,175,55,.14),transparent);transition:height .5s}
+  .n:hover::before{height:100%}
+  .n b{display:block;font-family:Anton,sans-serif;font-weight:400;font-size:clamp(48px,6vw,84px);line-height:1}
+  .n span{display:block;margin-top:10px;font-size:12.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.18em;font-weight:600}
+
+  /* Mentor */
+  .mentor{padding:0;overflow:hidden}
+  .mentor .grid{display:grid;grid-template-columns:1fr 1fr;align-items:center;min-height:760px}
+  .mentor-photo{position:relative;height:100%;min-height:760px}
+  .mentor-photo .ph{position:absolute;inset:0;background:url("sandro-palco.jpg") 42% 62%/cover no-repeat;filter:sepia(.45) contrast(1.15) brightness(.9);
+    -webkit-mask-image:linear-gradient(90deg,#000 55%,transparent 100%),linear-gradient(0deg,transparent 0,#000 20%,#000 80%,transparent 100%);-webkit-mask-composite:source-in;
+    mask-image:linear-gradient(90deg,#000 55%,transparent 100%),linear-gradient(0deg,transparent 0,#000 20%,#000 80%,transparent 100%);mask-composite:intersect;
+    transform:translateY(var(--par,0px)) scale(1.12)}
+  .mentor .copy{padding:80px 0 80px 30px}
+  .mentor .copy p{color:var(--muted);font-size:16.5px;margin-top:16px;max-width:500px}
+  .quote{margin-top:28px;padding-left:20px;border-left:2px solid var(--gold);font-family:Anton,sans-serif;text-transform:uppercase;font-size:26px;line-height:1.15;max-width:480px}
+
+  /* Final */
+  .final{padding:140px 0 120px;text-align:center;overflow:hidden}
+  .final::before{content:"";position:absolute;left:50%;top:50%;width:900px;height:900px;transform:translate(-50%,-50%);border-radius:50%;
+    background:radial-gradient(circle,rgba(212,175,55,.22),transparent 60%);pointer-events:none}
+  .final .h2{font-size:clamp(48px,8vw,120px);position:relative}
+  .final p{position:relative;color:var(--muted);font-size:17px;max-width:560px;margin:22px auto 36px}
+  .final .meta{justify-content:center}
+  .offer{position:relative;display:grid;grid-template-columns:1.25fr 1fr;max-width:980px;margin:10px auto 0;text-align:left;border-radius:26px;overflow:hidden;
+    background:linear-gradient(160deg,#18130b,#0b0906);border:1px solid rgba(212,175,55,.45);box-shadow:0 40px 120px -40px rgba(212,175,55,.55)}
+  .offer::before{content:"";position:absolute;inset:0;background:radial-gradient(500px circle at var(--px,50%) var(--py,50%),rgba(212,175,55,.14),transparent 60%);pointer-events:none}
+  .offer-list{padding:44px 44px 40px}
+  .offer-list ul{list-style:none;display:grid;gap:18px;margin-top:6px}
+  .offer-list li{display:grid;grid-template-columns:28px 1fr;column-gap:14px;opacity:0;transform:translateX(-20px);transition:.6s cubic-bezier(.2,.8,.2,1)}
+  .offer.on li{opacity:1;transform:none}
+  .offer.on li:nth-child(2){transition-delay:.12s}.offer.on li:nth-child(3){transition-delay:.24s}.offer.on li:nth-child(4){transition-delay:.36s}
+  .offer-list li::before{content:"✓";grid-row:span 2;width:28px;height:28px;border-radius:50%;background:var(--grad);color:#170f02;font-weight:900;font-size:13px;display:grid;place-items:center}
+  .offer-list li b{font-size:17px}
+  .offer-list li small{color:var(--muted);font-size:14px}
+  .offer-price{position:relative;padding:44px 36px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+    background:linear-gradient(180deg,rgba(212,175,55,.12),rgba(212,175,55,.03));border-left:1px solid var(--line)}
+  .off{display:inline-block;margin-bottom:14px;padding:6px 14px;border-radius:999px;background:#e64a2e;color:#fff;font-weight:800;font-size:13px;letter-spacing:.14em;
+    box-shadow:0 0 0 0 rgba(230,74,46,.6);animation:live 1.8s infinite}
+  .from{font-size:15px;color:var(--muted)}
+  .from s{color:#c9826f;text-decoration-thickness:2px}
+  .price{display:flex;align-items:flex-start;gap:6px;margin:6px 0 2px;line-height:1}
+  .price small{font-family:Anton,sans-serif;font-size:34px;margin-top:14px;color:var(--gold2)}
+  .price b{font-family:Anton,sans-serif;font-weight:400;font-size:150px;line-height:1.05;padding:.04em .02em 0;filter:drop-shadow(0 0 30px rgba(212,175,55,.35))}
+  .once{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:24px}
+  .offer-price .btn{width:100%}
+  @media all{
+    .offer{grid-template-columns:1fr}
+    .offer-list{padding:32px 24px}
+    .offer-price{border-left:0;border-top:1px solid var(--line);padding:36px 24px}
+    .price b{font-size:120px}
+    .offer-price .btn{white-space:nowrap;padding-inline:18px;letter-spacing:.06em;font-size:14px}
+  }
+  footer{text-align:center;color:#5f584a;font-size:12px;padding:30px 0 40px;border-top:1px solid rgba(255,255,255,.05)}
+
+  /* Cursor dourado */
+  #cursor{position:fixed;left:0;top:0;width:340px;height:340px;margin:-170px 0 0 -170px;border-radius:50%;pointer-events:none;z-index:1;
+    background:radial-gradient(circle,rgba(212,175,55,.10),transparent 65%);transform:translate(-500px,-500px)}
+
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv,.wipe{opacity:1;transform:none;clip-path:none}}
+
+  /* ---------- Tablet / Celular ---------- */
+  @media all{
+    .pill{display:none}
+    nav{padding:18px 0}
+    .nav-cta{padding:10px 16px;font-size:11px}
+    .hero{height:auto;min-height:0;max-height:none;padding-top:70px}
+    .person{position:relative;left:auto;transform:none;height:auto;width:min(440px,100%);margin:0 auto -230px;aspect-ratio:1333/1700;animation:fadeUp 1.4s both}
+    .person .ph,.person .sheen{background-position:center 20%;-webkit-mask-position:center 20%;mask-position:center 20%}
+    .person .ph{-webkit-mask-image:linear-gradient(0deg,transparent 0,#000 40%);mask-image:linear-gradient(0deg,transparent 0,#000 40%)}
+    .bigword{top:300px;font-size:44vw}
+    .hero-grid{grid-template-columns:1fr;height:auto;text-align:center;padding-bottom:40px}
+    .hero-left{max-width:none;margin-inline:auto;margin-top:0}
+    .hero h1{font-size:clamp(56px,17vw,84px)}
+    .lead{margin-inline:auto;font-size:16px}
+    .meta{justify-content:center}
+    .hero-left .btn,.final .btn{width:100%}
+    .nav-cta{width:auto}
+    .hero-right{justify-self:center;align-items:center;text-align:center;margin-top:40px}
+    .stat-rot{height:104px}
+    .stat-rot .s{align-items:center}
+    .stat-rot .s b{font-size:64px}
+    .next,.caption,.scroll-hint{display:none}
+    .proof{padding:110px 0 70px}
+    .proof .grid,.mentor .grid{grid-template-columns:1fr;gap:40px}
+    .rail{left:22px}
+    .item{grid-template-columns:1fr;gap:6px;padding-left:56px;margin-bottom:46px}
+    .item .node{left:22px;top:34px}
+    .item:nth-child(odd of .item) .num{text-align:left}
+    .item:nth-child(even of .item) .card{order:0}
+    .num{font-size:84px}
+    .numbers .grid{grid-template-columns:1fr 1fr}
+    .n:nth-child(2){border-right:0}
+    .n:nth-child(-n+2){border-bottom:1px solid var(--line)}
+    .mentor-photo{min-height:460px;margin:0 -24px}
+    .mentor-photo .ph{-webkit-mask-image:linear-gradient(0deg,transparent 0,#000 30%,#000 80%,transparent 100%);mask-image:linear-gradient(0deg,transparent 0,#000 30%,#000 80%,transparent 100%);-webkit-mask-composite:source-over;mask-composite:add}
+    .mentor .copy{padding:0 0 40px}
+    .chk{grid-template-columns:1fr}
+  }
+  /* Celular: sem brilho do mouse */
+  @media (max-width:900px){ #cursor{display:none} }
+  /* Computador: mesma página em coluna única (igual ao celular), só que maior */
+  @media (min-width:901px){
+    .wrap{width:min(780px,100% - 48px)}
+    nav .wrap{width:min(1200px,100% - 48px)}
+    .hero{padding-top:84px}
+    .person{width:460px;margin-bottom:-245px}
+    .bigword{top:340px;font-size:min(30vw,420px)}
+    .hero h1{font-size:100px;margin-bottom:16px}
+    .tag{margin-bottom:14px}
+    .lead{font-size:18px;max-width:640px;margin-bottom:22px}
+    .hero-left .btn{width:min(100%,520px);padding-block:22px;font-size:16px}
+    .stat-rot{height:118px}
+    .stat-rot .s b{font-size:80px}
+    .proof{padding:140px 0 90px}
+    .mentor .grid{max-width:780px;margin-inline:auto}
+    .mentor-photo{min-height:640px;margin:0}
+    .mentor-photo .ph{-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 50%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 50%,transparent 100%)}
+    .mentor .copy{padding:0 24px 60px}
+    .num{font-size:110px}
+    .chk{grid-template-columns:1fr 1fr}
+    .offer-list{padding:40px 44px}
+    .offer-price{padding:44px}
+    .price b{font-size:160px}
+  }
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<div id="cursor"></div>
+
+<!-- =================== HERO =================== -->
+<header class="hero" id="topo">
+  <div class="ambient"></div>
+  <div class="bigword" id="bigword" aria-hidden="true"><span>Gestão</span></div>
+  <canvas id="embers" aria-hidden="true"></canvas>
+  <div class="person"><span class="halo h3"></span><span class="halo h1"></span><span class="halo h2"></span><div class="ph" role="img" aria-label="Sandro Savegnago"></div><div class="sheen" aria-hidden="true"></div></div>
+
+  <nav>
+    <div class="wrap">
+      <div class="logo">Sandro <span>Savegnago</span></div>
+      <div class="pill"><a href="#topo">Aula</a><a href="#aula">Conteúdo</a><a href="#mentor">Mentor</a></div>
+      <a class="btn nav-cta" href="#inscricao">Inscreva-se</a>
+    </div>
+  </nav>
+
+  <div class="wrap hero-grid">
+    <div class="hero-left">
+      <span class="tag fade"><i></i>Aula ao vivo</span>
+      <h1 class="display"><span class="line"><span>A virada</span></span><span class="line"><span class="gold">da gestão</span></span></h1>
+      <p class="lead fade d1">Daqui a 12 meses, você vai lembrar desta aula como o dia em que <strong>sua empresa parou de depender de você para crescer.</strong></p>
+      <div class="fade d2">
+        <a class="btn pulse magnet" href="#inscricao">Quero participar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <div class="meta"><span><i></i>Data a definir · 20h</span><span><i></i>Ao vivo</span><span><i></i>Vagas limitadas</span></div>
+      </div>
+    </div>
+    <div class="hero-right fade d3" aria-label="Números do Sandro">
+      <div class="stat-rot" id="statRot">
+        <div class="s on"><b class="gold">+300</b><small>Colaboradores</small></div>
+        <div class="s"><b class="gold">+3.500</b><small>Clientes atendidos</small></div>
+        <div class="s"><b class="gold">+18</b><small>Países atendidos</small></div>
+        <div class="s"><b class="gold">+25</b><small>Anos de experiência</small></div>
+      </div>
+      <div class="bar"><i id="barFill"></i></div>
+      <div class="dots" id="dots"><button class="on" aria-label="Colaboradores">01</button><button aria-label="Clientes">02</button><button aria-label="Países">03</button><button aria-label="Anos">04</button></div>
+    </div>
+  </div>
+
+  <div class="scroll-hint"><span></span>Role</div>
+  <div class="caption">Gestão que aguenta<em id="capWord">o crescimento</em></div>
+  <div class="next" id="next" role="button" tabindex="0" aria-label="Próximo">
+    <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg></div>
+    <div><small>Próximo</small><b id="nextLabel">Clientes atendidos</b></div>
+  </div>
+</header>
+
+<!-- =================== FAIXAS =================== -->
+<div class="bands" aria-label="Mais de 300 colaboradores, 3.500 clientes atendidos, 18 países e 25 anos de experiência">
+  <div class="marquee"><div class="track" data-speed="1" aria-hidden="true"></div></div>
+  <div class="marquee alt"><div class="track" data-speed="-0.7" aria-hidden="true"></div></div>
+</div>
+
+<!-- =================== PROVA =================== -->
+<section class="proof">
+  <div class="wrap grid">
+    <div>
+      <span class="eyebrow rv">Por que me ouvir</span>
+      <h2 class="display h2 split" id="split">Mais de 300 colaboradores, 3.500 clientes e 18 países. Tudo começou com gestão.</h2>
+      <p class="rv">Antes de você perguntar se isso funciona para empresa pequena: funciona. Eu também comecei pequeno, apagando incêndio, fazendo tudo sozinho e sem saber para onde ia o dinheiro.</p>
+      <p class="rv">Nesta aula, eu mostro o que faço há mais de 25 anos para organizar uma empresa, ter uma equipe que entrega sem você em cima e crescer com lucro todo mês.</p>
+    </div>
+    <div class="panel rv tilt" id="panel">
+      <h4>Crescimento com gestão</h4>
+      <div class="big gold">Mês a mês</div>
+      <div class="bars"><i style="height:24%;opacity:.35;transition-delay:.05s"></i><i style="height:33%;opacity:.45;transition-delay:.15s"></i><i style="height:42%;opacity:.55;transition-delay:.25s"></i><i style="height:55%;opacity:.7;transition-delay:.35s"></i><i style="height:72%;opacity:.85;transition-delay:.45s"></i><i style="height:94%;transition-delay:.55s"></i></div>
+      <div class="chk"><div>Caixa separado</div><div>Indicadores na mesa</div><div>Equipe com metas</div><div>Processos escritos</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- =================== O QUE VAI RECEBER =================== -->
+<section class="learn" id="aula">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow rv">Conteúdo da aula</span>
+      <h2 class="display h2 wipe">O que você vai <span class="gold">receber</span></h2>
+    </div>
+    <div class="timeline" id="timeline">
+      <div class="rail"><i id="railFill"></i></div>
+      <div class="item">
+        <span class="node"></span>
+        <div class="num">01</div>
+        <div class="card">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="8" width="36" height="32" rx="3"/><path d="M6 16h36M13 25h9M13 32h14M31 24l3 3 5-6"/></svg>
+          <h3>Os 3 pilares da gestão do dono</h3>
+          <p>Caixa, equipe e processo. O método que eu uso para organizar qualquer empresa, do pequeno comércio à operação com centenas de pessoas.</p>
+        </div>
+      </div>
+      <div class="item">
+        <span class="node"></span>
+        <div class="num">02</div>
+        <div class="card">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 42h36M10 36V26M19 36V18M28 36V22M37 36V10"/><circle cx="37" cy="10" r="3"/></svg>
+          <h3>Os números que todo empresário precisa olhar</h3>
+          <p>Os poucos indicadores que mostram se sua empresa dá lucro de verdade, e como acompanhar tudo em 15 minutos por semana.</p>
+        </div>
+      </div>
+      <div class="item">
+        <span class="node"></span>
+        <div class="num">03</div>
+        <div class="card">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="6" width="36" height="26" rx="2"/><path d="M24 32v7M15 43l9-4 9 4M13 25l7-7 5 4 9-9"/></svg>
+          <h3>Plano de ação de 30 dias</h3>
+          <p>O passo a passo para sair da aula e começar a mudar a gestão da sua empresa já na segunda-feira, sem investir em sistema caro.</p>
+        </div>
+      </div>
+    </div>
+    <div class="center rv"><a class="btn pulse magnet" href="#inscricao">Quero participar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+  </div>
+</section>
+
+<!-- =================== NÚMEROS =================== -->
+<section class="numbers">
+  <div class="wrap grid">
+    <div class="n rv"><b class="gold" data-count="300" data-prefix="+">+0</b><span>Colaboradores</span></div>
+    <div class="n rv"><b class="gold" data-count="3500" data-prefix="+">+0</b><span>Clientes atendidos</span></div>
+    <div class="n rv"><b class="gold" data-count="18" data-prefix="+">+0</b><span>Países atendidos</span></div>
+    <div class="n rv"><b class="gold" data-count="25" data-prefix="+">+0</b><span>Anos de experiência</span></div>
+  </div>
+</section>
+
+<!-- =================== MENTOR =================== -->
+<section class="mentor" id="mentor">
+  <div class="grid">
+    <div class="mentor-photo"><div class="ph" id="parPhoto" role="img" aria-label="Sandro Savegnago palestrando"></div></div>
+    <div class="wrap copy" style="width:auto">
+      <span class="eyebrow rv">Conheça seu mentor</span>
+      <h2 class="display h2 wipe">Sandro <span class="gold">Savegnago</span></h2>
+      <p class="rv">Há mais de 25 anos eu construo e lidero negócios. Hoje são <b>mais de 300 colaboradores</b> e <b>mais de 3.500 clientes atendidos em mais de 18 países</b>.</p>
+      <p class="rv">Aprendi na prática, errando e acertando, que <b>nenhuma empresa cresce de forma saudável sem gestão</b>. E que o pequeno empresário não precisa de teoria complicada. Precisa de clareza e de um método.</p>
+      <div class="quote rv">“Empresa que cresce sem gestão só aumenta o tamanho do problema.”</div>
+    </div>
+  </div>
+</section>
+
+<!-- =================== CTA FINAL =================== -->
+<section class="final" id="inscricao">
+  <div class="wrap">
+    <span class="eyebrow rv">Vagas limitadas</span>
+    <h2 class="display h2 wipe">Um passo para<br><span class="gold">mudar sua empresa</span></h2>
+    <p class="rv">Garanta sua vaga na aula ao vivo que vai mostrar como organizar a gestão do seu negócio para crescer com lucro e sem depender de você para tudo.</p>
+
+    <div class="offer rv tilt" id="offer">
+      <div class="offer-list">
+        <span class="eyebrow">O que você recebe</span>
+        <ul>
+          <li><b>Aula ao vivo com Sandro Savegnago</b><small>Mais de 25 anos de experiência em gestão, direto para você</small></li>
+          <li><b>Os 3 pilares da gestão do dono</b><small>Caixa, equipe e processo, na prática</small></li>
+          <li><b>Os números que todo empresário precisa olhar</b><small>Saiba se sua empresa dá lucro de verdade</small></li>
+          <li><b>Plano de ação de 30 dias</b><small>Comece a mudar a gestão já na segunda-feira</small></li>
+        </ul>
+      </div>
+      <div class="offer-price">
+        <span class="off">75% OFF</span>
+        <span class="from">De <s>R$ 147</s> por apenas</span>
+        <div class="price"><small>R$</small><b class="gold">37</b></div>
+        <span class="once">Pagamento único · Aula ao vivo</span>
+        <!-- Link de pagamento (Kiwify) -->
+        <a class="btn pulse magnet" href="https://pay.kiwify.com.br/U8O77GH" target="_blank" rel="noopener">Garantir minha vaga <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <div class="meta"><span><i></i>Data a definir · 20h</span><span><i></i>Vagas limitadas</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>© Sandro Savegnago · Forjando empresários fortes</footer>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const root = document.documentElement;
+
+  /* ---- Hero: troca de destaques (estilo carrossel da referência) ---- */
+  const slides = [
+    { word: 'Gestão', glow: '212,175,55', cap: 'o crescimento', label: 'Colaboradores' },
+    { word: 'Caixa',  glow: '230,140,40', cap: 'o fim do mês',  label: 'Clientes atendidos' },
+    { word: 'Equipe', glow: '190,150,70', cap: 'a sua ausência', label: 'Países atendidos' },
+    { word: 'Lucro',  glow: '240,200,90', cap: 'o próximo ano',  label: 'Anos de experiência' },
+  ];
+  const stats = [...document.querySelectorAll('#statRot .s')];
+  const dots = [...document.querySelectorAll('#dots button')];
+  const big = document.getElementById('bigword');
+  const bar = document.getElementById('barFill');
+  const cap = document.getElementById('capWord');
+  const nextLabel = document.getElementById('nextLabel');
+  let cur = 0, timer;
+  function go(i) {
+    if (i === cur) return;
+    stats[cur].classList.remove('on'); stats[cur].classList.add('off');
+    const prev = stats[cur]; setTimeout(() => prev.classList.remove('off'), 900);
+    stats[i].classList.add('on');
+    dots.forEach((d, k) => d.classList.toggle('on', k === i));
+    big.classList.add('out');
+    setTimeout(() => {
+      big.firstElementChild.textContent = slides[i].word;
+      big.classList.remove('out'); big.classList.add('in');
+      requestAnimationFrame(() => requestAnimationFrame(() => big.classList.remove('in')));
+    }, 600);
+    root.style.setProperty('--glow', slides[i].glow);
+    cap.style.opacity = 0; setTimeout(() => { cap.textContent = slides[i].cap; cap.style.opacity = 1; }, 400);
+    nextLabel.textContent = slides[(i + 1) % slides.length].label;
+    cur = i; restart();
+  }
+  function restart() {
+    clearTimeout(timer); bar.classList.remove('run'); void bar.offsetWidth; bar.classList.add('run');
+    if (!reduce) timer = setTimeout(() => go((cur + 1) % slides.length), 4500);
+  }
+  dots.forEach((d, k) => d.addEventListener('click', () => go(k)));
+  const nx = document.getElementById('next');
+  nx.addEventListener('click', () => go((cur + 1) % slides.length));
+  nx.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go((cur + 1) % slides.length); } });
+  restart();
+
+  /* ---- Faixas que giram (aceleram com a rolagem) ---- */
+  const items = ['+300 colaboradores', '+3.500 clientes atendidos', '+18 países atendidos', '+25 anos de experiência'];
+  const alt = ['Gestão de verdade', 'Caixa no controle', 'Equipe que entrega', 'Lucro que sobra'];
+  const tracks = [...document.querySelectorAll('.track')];
+  tracks.forEach((t, k) => { const list = k ? alt : items; t.innerHTML = Array(4).fill(list).flat().map(s => `<span>${s}</span>`).join(''); });
+  const pos = tracks.map(() => 0); let lastY = scrollY, boost = 0;
+  function loop() {
+    const dy = scrollY - lastY; lastY = scrollY;
+    boost = boost * 0.9 + Math.abs(dy) * 0.08;
+    tracks.forEach((t, k) => {
+      const sp = +t.dataset.speed, w = t.scrollWidth / 2;
+      pos[k] -= sp * (0.6 + boost);
+      if (pos[k] <= -w) pos[k] += w; if (pos[k] > 0) pos[k] -= w;
+      t.style.transform = `translateX(${pos[k]}px)`;
+    });
+    if (!reduce) requestAnimationFrame(loop);
+  }
+  loop();
+
+  /* ---- Partículas douradas (brasas) ---- */
+  const cv = document.getElementById('embers'), cx = cv.getContext('2d');
+  let W, H, parts = [];
+  function size() { W = cv.width = cv.offsetWidth * devicePixelRatio; H = cv.height = cv.offsetHeight * devicePixelRatio; }
+  size(); addEventListener('resize', size);
+  for (let i = 0; i < 70; i++) parts.push({ x: Math.random(), y: Math.random(), r: Math.random() * 1.8 + .4, v: Math.random() * .0012 + .0004, d: Math.random() * Math.PI * 2, a: Math.random() * .6 + .2 });
+  function embers() {
+    cx.clearRect(0, 0, W, H);
+    const [r, g, b] = getComputedStyle(root).getPropertyValue('--glow').split(',').map(Number);
+    for (const p of parts) {
+      p.y -= p.v; p.d += .01; p.x += Math.sin(p.d) * .0004;
+      if (p.y < -0.02) { p.y = 1.02; p.x = Math.random(); }
+      cx.beginPath(); cx.arc(p.x * W, p.y * H, p.r * devicePixelRatio, 0, 7);
+      cx.fillStyle = `rgba(${r},${g},${b},${p.a * (0.5 + 0.5 * Math.sin(p.d * 3))})`;
+      cx.shadowColor = `rgb(${r},${g},${b})`; cx.shadowBlur = 8; cx.fill();
+    }
+    if (!reduce) requestAnimationFrame(embers);
+  }
+  embers();
+
+  /* ---- Mouse: parallax do hero, brilho do cursor, botões magnéticos, painel 3D ---- */
+  const cursor = document.getElementById('cursor');
+  addEventListener('pointermove', e => {
+    root.style.setProperty('--mx', (e.clientX / innerWidth - .5).toFixed(3));
+    root.style.setProperty('--my', (e.clientY / innerHeight - .5).toFixed(3));
+    cursor.style.transform = `translate(${e.clientX}px,${e.clientY}px)`;
+  });
+  document.querySelectorAll('.magnet').forEach(b => {
+    b.addEventListener('pointermove', e => { const r = b.getBoundingClientRect(); b.style.setProperty('--tx', (e.clientX - r.left - r.width / 2) * .18 + 'px'); b.style.setProperty('--ty', (e.clientY - r.top - r.height / 2) * .3 + 'px'); });
+    b.addEventListener('pointerleave', () => { b.style.setProperty('--tx', '0px'); b.style.setProperty('--ty', '0px'); });
+  });
+  document.querySelectorAll("#panel,#offer").forEach(panel => {
+  panel.addEventListener('pointermove', e => { const r = panel.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+    panel.style.setProperty('--rx', ((x - .5) * 10).toFixed(2)); panel.style.setProperty('--ry', ((.5 - y) * 10).toFixed(2));
+    panel.style.setProperty('--px', x * 100 + '%'); panel.style.setProperty('--py', y * 100 + '%'); });
+  panel.addEventListener('pointerleave', () => { panel.style.setProperty('--rx', 0); panel.style.setProperty('--ry', 0); });
+  });
+
+  /* ---- Título que acende palavra por palavra ---- */
+  const split = document.getElementById('split');
+  split.innerHTML = split.textContent.split(' ').map(w => `<span class="w">${w}</span>`).join(' ');
+  const words = [...split.querySelectorAll('.w')];
+
+  /* ---- Aparecer ao rolar + contadores ---- */
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add("on"); io.unobserve(e.target);
+    e.target.querySelectorAll(":scope > .wipe").forEach(w => w.classList.add("on"));
+    const n = e.target.querySelector('[data-count]');
+    if (n) { const end = +n.dataset.count, t0 = performance.now();
+      const step = t => { const k = Math.min(1, (t - t0) / 1800), v = Math.round(end * (1 - Math.pow(1 - k, 3)));
+        n.textContent = n.dataset.prefix + v.toLocaleString('pt-BR'); if (k < 1) requestAnimationFrame(step); };
+      requestAnimationFrame(step); }
+  }), { threshold: .2 });
+  document.querySelectorAll(".rv,.panel,.offer").forEach(el => io.observe(el));
+  /* títulos com corte não são detectados pelo observer: observa o elemento pai */
+  document.querySelectorAll(".wipe").forEach(w => io.observe(w.parentElement));
+
+  /* ---- Rolagem: barra de progresso, linha do tempo, palavras, parallax ---- */
+  const prog = document.getElementById('progress'), tl = document.getElementById('timeline'), rail = document.getElementById('railFill');
+  const tItems = [...tl.querySelectorAll('.item')], par = document.getElementById('parPhoto');
+  function onScroll() {
+    const h = document.documentElement.scrollHeight - innerHeight;
+    prog.style.transform = `scaleX(${scrollY / h})`;
+    const r = tl.getBoundingClientRect(), mid = innerHeight * .6;
+    const f = Math.min(1, Math.max(0, (mid - r.top) / r.height));
+    rail.style.setProperty('--fill', f);
+    tItems.forEach(it => { const ir = it.getBoundingClientRect(); it.classList.toggle('on', ir.top + ir.height / 2 < mid); });
+    const sr = split.getBoundingClientRect(), sp = Math.min(1, Math.max(0, (innerHeight * .85 - sr.top) / (innerHeight * .5)));
+    words.forEach((w, k) => w.classList.toggle('lit', k / words.length < sp));
+    const pr = par.parentElement.getBoundingClientRect();
+    par.style.setProperty('--par', ((pr.top + pr.height / 2 - innerHeight / 2) * -0.12).toFixed(1) + 'px');
+  }
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+})();
+</script>
+</body>
+</html>
